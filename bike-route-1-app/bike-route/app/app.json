@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "じてんしゃルート",
+    "slug": "bike-route",
+    "scheme": "bikeroute",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "jp.example.bikeroute",
+      "infoPlist": {
+        "NSMotionUsageDescription": "走行中の加速度を記録して、巡航区間の判定に使います。"
+      }
+    },
+    "android": {
+      "package": "jp.example.bikeroute",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "走行ルートと速度を記録するために位置情報を使います。",
+          "locationAlwaysAndWhenInUsePermission": "画面を消している間も走行を記録するために位置情報を使います。",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": true,
+          "modes": ["central"],
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "研究用の速度メーター(Bluetooth)と接続するために使います。"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "apiUrl": "http://192.168.0.10:8000"
+    }
+  }
+}
